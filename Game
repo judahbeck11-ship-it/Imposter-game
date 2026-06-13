@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Impostor Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    #role {
+      margin-top: 20px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Impostor Game</h1>
+  <p>Enter the number of players:</p>
+
+  <input id="players" type="number" min="2" value="4">
+  <button onclick="startGame()">Start Game</button>
+
+  <div id="game" style="display:none;">
+    <h2>Pass the device to Player <span id="playerNum">1</span></h2>
+    <button onclick="showRole()">Reveal Role</button>
+    <div id="role"></div>
+  </div>
+
+  <script>
+    let roles = [];
+    let currentPlayer = 0;
+
+    function startGame() {
+      const numPlayers = parseInt(document.getElementById("players").value);
+
+      roles = Array(numPlayers).fill("Crewmate");
+
+      const impostorIndex = Math.floor(Math.random() * numPlayers);
+      roles[impostorIndex] = "IMPOSTOR";
+
+      currentPlayer = 0;
+
+      document.getElementById("game").style.display = "block";
+      document.getElementById("playerNum").textContent = currentPlayer + 1;
+      document.getElementById("role").textContent = "";
+    }
+
+    function showRole() {
+      const roleDiv = document.getElementById("role");
+
+      roleDiv.textContent = roles[currentPlayer];
+
+      setTimeout(() => {
+        currentPlayer++;
+
+        if (currentPlayer >= roles.length) {
+          roleDiv.textContent = "All roles assigned. Discuss and find the Impostor!";
+        } else {
+          roleDiv.textContent = "";
+          document.getElementById("playerNum").textContent = currentPlayer + 1;
+        }
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
